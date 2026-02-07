@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Milli 🌸</title><style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+        color: #fff;
+        overflow: hidden;
+    }
+
+    /* Slider */
+    .slider {
+        display: flex;
+        width: 500vw;
+        height: 100vh;
+        transition: transform 0.6s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    .slide {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 1.2rem;
+        max-width: 400px;
+        line-height: 1.6;
+    }
+
+    .rose {
+        font-size: 4rem;
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #fff;
+        color: #ee9ca7;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 25px;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 3;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    /* Rose Petals */
+    .petal {
+        position: fixed;
+        top: -10%;
+        font-size: 24px;
+        animation: fall linear infinite;
+        z-index: 1;
+        opacity: 0.8;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(0) rotate(0deg);
+        }
+        100% {
+            transform: translateY(110vh) rotate(360deg);
+        }
+    }
+
+    /* Music Button */
+    .music-btn {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(255,255,255,0.9);
+        color: #ee9ca7;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        z-index: 3;
+    }
+</style></head><body><!-- Background Music --><audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c7c8b1b1b5.mp3" type="audio/mpeg">
+</audio><button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<!-- Slider --><div class="slider" id="slider"><div class="slide">
+    <div>
+        <div class="rose">🌹</div>
+        <h1>Happy Rose Day</h1>
+        <p>For someone who makes friendship feel beautiful.</p>
+    </div>
+</div>
+
+<div class="slide">
+    <div>
+        <div class="rose">🌸</div>
+        <h1>Why Roses?</h1>
+        <p>Because roses are gentle, warm, and unforgettable — just like you.</p>
+    </div>
+</div>
+
+<div class="slide">
+    <div>
+        <div class="rose">💫</div>
+        <h1>Friendship</h1>
+        <p>Some people make life softer and happier. You’re one of them.</p>
+    </div>
+</div>
+
+<div class="slide">
+    <div>
+        <div class="rose">🌷</div>
+        <h1>Dear Milli 🌸</h1>
+        <p>You’re special, appreciated, and deeply valued. Always.</p>
+    </div>
+</div>
+
+<div class="slide">
+    <div>
+        <div class="rose">🌹✨</div>
+        <h1>Happy Rose Day</h1>
+        <p>This rose is just for you, Milli 🌸</p>
+    </div>
+</div>
+
+</div><button class="btn" onclick="nextSlide()">Next ➜</button>
+
+<script>
+    let index = 0;
+    function nextSlide() {
+        index++;
+        if (index > 4) index = 0;
+        document.getElementById("slider").style.transform =
+            "translateX(-" + (index * 100) + "vw)";
+    }
+
+    // Music Control
+    let music = document.getElementById('bgMusic');
+    let playing = false;
+    function toggleMusic() {
+        if (!playing) {
+            music.play();
+            playing = true;
+            document.querySelector('.music-btn').innerText = '⏸ Pause Music';
+        } else {
+            music.pause();
+            playing = false;
+            document.querySelector('.music-btn').innerText = '🎵 Play Music';
+        }
+    }
+
+    // Create Falling Petals
+    const petals = ['🌸','🌹','🌷'];
+    for (let i = 0; i < 25; i++) {
+        let petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.innerText = petals[Math.floor(Math.random() * petals.length)];
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = 5 + Math.random() * 5 + 's';
+        petal.style.fontSize = 20 + Math.random() * 20 + 'px';
+        document.body.appendChild(petal);
+    }
+</script></body>
+</html>
